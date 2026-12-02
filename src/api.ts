@@ -310,10 +310,10 @@ export interface RouteOptions extends RouteOptionsBase {
   /** Requests a Smart Deposits payment that delivers the same token on the
    * same chain to `toAddress`, which is required. EVM, non-native tokens only,
    * and only on chains where the capability is enabled. Refused together with
-   * `destinationAction`, `amountFlexible`, `fee`, `distributionFees`,
-   * `intermediary` or `disableFees`, with a target amount, and on
-   * contract-call quotes. The returned route's step carries the forward
-   * marker. */
+   * `destinationAction`, `amountFlexible`, a non-zero `fee`, non-empty
+   * `distributionFees` or `intermediary`, or `disableFees: true`, with a
+   * target amount, and on contract-call quotes. The returned route's step
+   * carries the forward marker. */
   forward?: boolean
 
   /** Whether the user wants to insure their tx
@@ -942,7 +942,7 @@ export type SmartDepositsRefundOutlook = 'expected' | 'not_expected'
  * `deposit.outstanding`.
  */
 export interface SmartDepositsRequiredDeposit {
-  /** The token's address on the chain of the deposit address. */
+  /** The token's address on the chain of the deposit account. */
   token: string
   /** The minimum total balance, in the token's raw base units. */
   amount: string
@@ -951,8 +951,10 @@ export interface SmartDepositsRequiredDeposit {
 /**
  * Deposit-level detail, independent of the `deposit` and `refund` blocks.
  * Every field is optional; later fields are added here. Solana-origin
- * deposits carry these fields as EVM-origin ones do; on a composed
- * Solana-origin deposit they describe the landing-chain bundle.
+ * deposits carry these fields as EVM-origin ones do; Bitcoin-origin deposits
+ * carry none of them. On a composed Solana-origin deposit they describe the
+ * landing-chain bundle; once that bundle has delivered, the status shows none
+ * of them for the next leg.
  */
 export interface SmartDepositsCommonStatus {
   /**
