@@ -950,11 +950,12 @@ export interface SmartDepositsRequiredDeposit {
 
 /**
  * Deposit-level detail, independent of the `deposit` and `refund` blocks.
- * Every field is optional; later fields are added here. Solana-origin
- * deposits carry these fields as EVM-origin ones do; Bitcoin-origin deposits
- * carry none of them. On a composed Solana-origin deposit they describe the
- * landing-chain bundle; once that bundle has delivered, the status shows none
- * of them for the next leg.
+ * Every field is optional; later fields are added here. Bitcoin-origin
+ * deposits carry none of them. A composed Solana-origin deposit carries
+ * `expiresAt` and `refundOutlook` of the landing-chain bundle and no
+ * `requiredDeposit`; once that bundle has delivered, the status shows none of
+ * them for the next leg. Other Solana-origin deposits carry these fields as
+ * EVM-origin ones do.
  */
 export interface SmartDepositsCommonStatus {
   /**
