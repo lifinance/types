@@ -300,9 +300,10 @@ export interface RouteOptions extends RouteOptionsBase {
    * rejected or excluded rather than silently served without it. */
   destinationAction?: DestinationAction
 
-  /** Seconds the Smart Deposits deposit address stays open, 600 to 86400.
-   * EVM-source Smart Deposits routes only, not composed routes or target
-   * amounts; routes that cannot honour it are rejected or excluded. The
+  /** Seconds the Smart Deposits deposit address stays open, 600 to 86400;
+   * the API reads `null` as absent. EVM-source Smart Deposits routes only, not
+   * composed routes, destination swap legs, target amounts or contract-call
+   * quotes; routes that cannot honour it are rejected or excluded. The
    * effective expiry is echoed at `estimate.toolData.expiresAt`. */
   depositWindow?: number
 
@@ -310,8 +311,9 @@ export interface RouteOptions extends RouteOptionsBase {
    * same chain to `toAddress`, which is required. EVM, non-native tokens only,
    * and only on chains where the capability is enabled. Refused together with
    * `destinationAction`, `amountFlexible`, `fee`, `distributionFees`,
-   * `intermediary` or `disableFees`, and with a target amount. The returned
-   * route's step carries the forward marker. */
+   * `intermediary` or `disableFees`, with a target amount, and on
+   * contract-call quotes. The returned route's step carries the forward
+   * marker. */
   forward?: boolean
 
   /** Whether the user wants to insure their tx
@@ -940,7 +942,7 @@ export type SmartDepositsRefundOutlook = 'expected' | 'not_expected'
  * `deposit.outstanding`.
  */
 export interface SmartDepositsRequiredDeposit {
-  /** The token's address on the source chain. */
+  /** The token's address on the chain of the deposit address. */
   token: string
   /** The minimum total balance, in the token's raw base units. */
   amount: string
@@ -948,15 +950,20 @@ export interface SmartDepositsRequiredDeposit {
 
 /**
  * Deposit-level detail, independent of the `deposit` and `refund` blocks.
- * Every field is optional; later fields are added here.
+ * Every field is optional; later fields are added here. Solana-origin
+ * deposits carry these fields as EVM-origin ones do; on a composed
+ * Solana-origin deposit they describe the landing-chain bundle.
  */
 export interface SmartDepositsCommonStatus {
   /**
-   * When the deposit address expires (ISO 8601). Present before execution
-   * starts (waiting for funds, ready, retrying), including before anything
-   * was received, and on an expired deposit until LI.FI starts its refund, so
-   * it can accompany REFUND_IN_PROGRESS while that refund is due. Absent once
-   * execution has started or the refund is under way.
+   * When the deposit address expires (ISO 8601). Present while the deposit
+   * waits for funds or is ready, including before anything was received, and
+   * while LI.FI retries after a failed simulation or a failed attempt. Also
+   * present on an expired deposit until LI.FI starts its refund, so it can
+   * accompany REFUND_IN_PROGRESS while that refund is due. Absent while a
+   * transaction executes, after the payment completes or fails for good, and
+   * once the refund is under way. On a composed Solana-origin deposit it is
+   * the expiry of the landing-chain bundle.
    */
   expiresAt?: string
   /**
@@ -969,7 +976,8 @@ export interface SmartDepositsCommonStatus {
   requiredDeposit?: SmartDepositsRequiredDeposit
   /**
    * Present when LI.FI reports one for the deposit's current state (an
-   * expired deposit, a failed settlement, a failed refund).
+   * expired deposit, a failed settlement, a failed refund). A failed
+   * settlement of a deposit address on a non-EVM chain carries none.
    */
   refundOutlook?: SmartDepositsRefundOutlook
 }
