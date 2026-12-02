@@ -311,7 +311,8 @@ export interface LiFiStep extends Omit<Step, 'type'> {
 
   /** Present on the Smart Deposits step of a route requested with `forward`.
    * Round-trip the step unchanged to `/v1/advanced/stepTransaction`; a
-   * same-token Smart Deposits step posted without it is refused. */
+   * same-chain, same-token Smart Deposits step with no destination action is
+   * refused without it. */
   forward?: boolean
 
   /** Present iff the step belongs to a route admitted with

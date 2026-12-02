@@ -300,7 +300,7 @@ export interface RouteOptions extends RouteOptionsBase {
    * rejected or excluded rather than silently served without it. */
   destinationAction?: DestinationAction
 
-  /** Seconds the Smart Deposits deposit address stays open, 600 to 86400;
+  /** Whole seconds the Smart Deposits deposit address stays open, 600 to 86400;
    * the API reads `null` as absent. EVM-source Smart Deposits routes only, not
    * composed routes, destination swap legs, target amounts or contract-call
    * quotes; routes that cannot honour it are rejected or excluded. The
