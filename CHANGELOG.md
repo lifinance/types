@@ -1,5 +1,18 @@
 # Changelog
 
+## 20.0.0
+
+### Major Changes
+
+- [#606](https://github.com/lifinance/types/pull/606) [`c887ede`](https://github.com/lifinance/types/commit/c887ededf0b9edb700f06b13535e1aa7aa99c38e) Thanks [@glarov95](https://github.com/glarov95)! - Add `expiresAt`, `requiredDeposit` and `refundOutlook` to `SmartDepositsStatus`, which may now carry neither a `deposit` nor a `refund` block.
+  Migration: code that assumed `smartDeposits` always holds `deposit` or `refund` must handle neither.
+
+### Minor Changes
+
+- [#606](https://github.com/lifinance/types/pull/606) [`c887ede`](https://github.com/lifinance/types/commit/c887ededf0b9edb700f06b13535e1aa7aa99c38e) Thanks [@glarov95](https://github.com/glarov95)! - Add optional `depositWindow` (whole seconds the Smart Deposits deposit address stays open, 600 to 86400) to `RouteOptions`, `QuoteRequest` and `LiFiStep`, and an optional `expiresAt` echo to `SmartDepositsToolData`.
+
+- [#606](https://github.com/lifinance/types/pull/606) [`c887ede`](https://github.com/lifinance/types/commit/c887ededf0b9edb700f06b13535e1aa7aa99c38e) Thanks [@glarov95](https://github.com/glarov95)! - Add optional `forward` (same-token, same-chain Smart Deposits payment to the recipient) to `RouteOptions`, `QuoteRequest` and `LiFiStep`.
+
 ## 19.2.0
 
 ### Minor Changes
