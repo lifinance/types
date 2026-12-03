@@ -10,6 +10,17 @@ export type VerificationStatusBreakdown = {
   reason?: string
 }
 
+export const PriceSources = ['issuer', 'market', 'dex', 'manual'] as const
+export type PriceSource = (typeof PriceSources)[number]
+
+export const MarketStates = [
+  'regular',
+  'extended',
+  'closed',
+  'unknown',
+] as const
+export type MarketState = (typeof MarketStates)[number]
+
 export interface BaseToken {
   chainId: ChainId
   address: string
@@ -28,6 +39,14 @@ export interface StaticToken extends BaseToken {
 
 export interface Token extends StaticToken {
   priceUSD: string
+  priceSource?: PriceSource
+  priceSourceUpdatedAt?: string
+  /**
+   * Trading session of the underlying stock market. Only present on tokenized stocks.
+   * Absent means the token is not a tokenized stock or the endpoint does not report it; it never means closed.
+   * `unknown` means the issuer's market status could not be confirmed.
+   */
+  marketState?: MarketState
 }
 
 export interface TokenExtended extends Token {
