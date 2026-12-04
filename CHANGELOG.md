@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.1.0
+
+### Minor Changes
+
+- [#622](https://github.com/lifinance/types/pull/622) [`0f5551e`](https://github.com/lifinance/types/commit/0f5551e8e27bb61e6ba46b69b8aad110e420244f) Thanks [@IvanSokalskyi](https://github.com/IvanSokalskyi)! - Add optional `marketState` to `Token`: the trading session of the underlying stock market, present only on tokenized stocks. Add the `MarketStates` list and the `MarketState` type (`regular`, `extended`, `closed`, `unknown`).
+
+- [#622](https://github.com/lifinance/types/pull/622) [`0f5551e`](https://github.com/lifinance/types/commit/0f5551e8e27bb61e6ba46b69b8aad110e420244f) Thanks [@IvanSokalskyi](https://github.com/IvanSokalskyi)! - Add optional `priceSource` and `priceSourceUpdatedAt` to `Token`: the category of the source of `priceUSD` and the ISO 8601 time that source reported for it. Add the `PriceSources` list and the `PriceSource` type (`issuer`, `market`, `dex`, `manual`).
+
 ## 20.0.0
 
 ### Major Changes
