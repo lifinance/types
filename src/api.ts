@@ -594,6 +594,14 @@ export interface QuoteRequest extends ToolConfiguration, TimingStrings {
    * @default false */
   gasless?: boolean
 
+  /** Opt this quote's transaction into status webhooks: the API sends an event
+   * to the integrator's configured endpoint when the transfer's status
+   * changes. Only for integrators enabled for status webhooks, and only for
+   * quotes that start on an EVM chain. The response confirms enrollment with
+   * {@link LiFiStep.notificationRegistered}.
+   * @default false */
+  notify?: boolean
+
   /** SVM specific option, without it implicit source swaps routes are discarded */
   jitoBundle?: boolean
 

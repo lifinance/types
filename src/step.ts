@@ -320,6 +320,10 @@ export interface LiFiStep extends Omit<Step, 'type'> {
    * it unchanged to `/v1/advanced/stepTransaction` and through SDK resume; the
    * server validates it and refuses to build below its floor. */
   routeSlippage?: RouteSlippageCommitment
+
+  /** Present when the request opted in with `notify` and the transaction was
+   * enrolled for status webhooks. Absent when it was not enrolled. */
+  notificationRegistered?: true
 }
 
 export interface SignedLiFiStep extends LiFiStep {
