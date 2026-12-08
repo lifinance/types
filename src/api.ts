@@ -1057,6 +1057,13 @@ export interface BatchStatusEntry {
 export type BatchStatusCall = StatusResponse & {
   /** The call's 0-based position among the userOp's LI.FI calls. */
   callIndex: number
+  /**
+   * Set when the call will never show a fill. `AMBIGUOUS_FILL`: the bundle has
+   * other calls of the same bridge, and the bridge can't be asked about this
+   * call alone. The call stays `PENDING`, with no `receiving` transaction, and
+   * polling it again won't change that.
+   */
+  fillUnknownReason?: 'AMBIGUOUS_FILL'
 }
 
 interface TransferMetadata {

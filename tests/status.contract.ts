@@ -39,6 +39,13 @@ export const pendingCall = {
   callIndex: 0,
 } satisfies BatchStatusCall
 
+// A call whose fill can't be told apart from another call's says so.
+export const ambiguousCall = {
+  ...pendingCall,
+  substatus: 'UNKNOWN_ERROR',
+  fillUnknownReason: 'AMBIGUOUS_FILL',
+} satisfies BatchStatusCall
+
 export const failedCall = {
   status: 'FAILED',
   sending,
