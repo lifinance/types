@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.3.0
+
+### Minor Changes
+
+- [#624](https://github.com/lifinance/types/pull/624) [`1ac1324`](https://github.com/lifinance/types/commit/1ac1324c76b065ea595a8fbfdb76fbafaec05beb) Thanks [@thesems](https://github.com/thesems)! - Add the Stellar Testnet chain (`ChainId.XLMT`).
+
 ## 20.2.0
 
 ### Minor Changes
