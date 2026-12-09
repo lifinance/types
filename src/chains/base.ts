@@ -69,6 +69,7 @@ export enum ChainKey {
   ARC = 'arc',
   INJ = 'inj',
   ELY = 'ely',
+  ALP = 'alp',
 
   // None-EVM
   TER = 'ter',
@@ -171,6 +172,7 @@ export enum ChainId {
   ARC = 5042,
   INJ = 1776,
   ELY = 99901,
+  ALP = 29032,
 
   // None-EVM (IDs are made up by the LI.FI team)
   TER = 1161011141099710,
