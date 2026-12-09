@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.2.0
+
+### Minor Changes
+
+- [#626](https://github.com/lifinance/types/pull/626) [`6165650`](https://github.com/lifinance/types/commit/616565088b3daf80b8e93bf0ca004a1fcca3af3c) Thanks [@konstantinabl](https://github.com/konstantinabl)! - Add optional `fillUnknownReason` to `BatchStatusCall`: `AMBIGUOUS_FILL` marks a call of a bundle whose fill can't be told apart from another call's, so it stays `PENDING`.
+
 ## 20.1.0
 
 ### Minor Changes
