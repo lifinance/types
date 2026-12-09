@@ -100,6 +100,7 @@ export enum ChainKey {
   BAST = 'bast',
   ARBS = 'arbs',
   ETHS = 'eths',
+  XLMT = 'xlmt',
 }
 
 export enum ChainId {
@@ -202,4 +203,6 @@ export enum ChainId {
   BAST = 84532,
   ARBS = 421614,
   ETHS = 11155111,
+  // Stellar testnet: XLM + 1, the ID the LI.FI Intents settlers are deployed with
+  XLMT = 1201081091099711,
 }
