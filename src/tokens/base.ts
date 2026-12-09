@@ -46,6 +46,7 @@ export enum CoinKey {
   SOMI = 'SOMI', // Somnia native
   WSOMI = 'WSOMI', // Somnia Wrapped Native
   INJ = 'INJ', // Injective native
+  ABTC = 'ABTC', // Alpen native (BTC)
 
   // SVM
   SOL = 'SOL',
@@ -143,4 +144,5 @@ export enum CoinKey {
   W0G = 'W0G', // 0G Wrapped Native
   cirBTC = 'cirBTC', // Arc Circulating BTC
   WINJ = 'WINJ', // Injective Wrapped Native
+  WABTC = 'WABTC', // Alpen Wrapped Native
 }
