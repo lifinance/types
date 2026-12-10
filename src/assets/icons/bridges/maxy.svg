@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2646.96 506.9">
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 32 32">
   <title>Maxy</title>
-  <g id="maxy-logo" fill="#F38F1C" fill-rule="nonzero" stroke="none">
+  <path fill="#151419" d="M0 0h32v32H0z"/>
+  <g id="maxy-logo" transform="translate(2 13.3191) scale(0.0105781)" fill="#F38F1C" fill-rule="nonzero" stroke="none">
     <path id="bracket-left" d="M339.43,0 L339.43,84.73 L94.6,166.82 L339.43,253.08 L339.43,337.72 L1.47,226.07 L0,224.58 L0,113.22 L1.47,111.73 Z"/>
     <path id="m" d="M504.1,86.06 L504.1,336.8 L419.05,336.8 L419.05,86.06 Z M419.05,1.01 L674.2,1.01 L759.25,86.06 L759.25,336.8 L674.2,336.8 L674.2,86.06 L504.1,86.06 Z M759.25,1.01 L929.35,1.01 L1014.4,86.06 L1014.4,336.8 L929.35,336.8 L929.35,86.06 L759.25,86.06 Z"/>
     <path id="a" d="M1073.25,1.01 L1332.89,1.01 L1413.43,86.06 L1413.43,336.8 L1328.38,336.8 L1328.38,86.06 L1158.3,86.06 Z M1073.25,86.06 L1158.3,86.06 L1158.3,251.75 L1328.38,251.75 L1243.33,336.8 L1158.3,336.8 L1073.25,251.75 Z"/>
