@@ -1,5 +1,13 @@
 # Changelog
 
+## 20.4.0
+
+### Minor Changes
+
+- [#627](https://github.com/lifinance/types/pull/627) [`dc6e47c`](https://github.com/lifinance/types/commit/dc6e47c502a700cf19e2ac2b3e5401cbd36745ff) Thanks [@konstantinabl](https://github.com/konstantinabl)! - Add `notify` to `QuoteRequest` and `notificationRegistered` to `LiFiStep`, so a quote can opt its transaction into status webhooks and the response can confirm the enrollment.
+
+- [#630](https://github.com/lifinance/types/pull/630) [`f079e55`](https://github.com/lifinance/types/commit/f079e5539575e77269064754fd27f9c55c5512f1) Thanks [@jamado95](https://github.com/jamado95)! - Add the Alpen chain (`ChainId.ALP`) and the `ABTC` / `WABTC` coin keys.
+
 ## 20.3.0
 
 ### Minor Changes
