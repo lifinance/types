@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.5.0
+
+### Minor Changes
+
+- [#614](https://github.com/lifinance/types/pull/614) [`de41e41`](https://github.com/lifinance/types/commit/de41e41addfc76baa8aaefd06543386dc83a60f9) Thanks [@Kayanski](https://github.com/Kayanski)! - Add optional `Estimate.approvalAmount`: the allowance to request when approving `approvalAddress`, in base units. Clients fall back to `fromAmount` when it is absent.
+
 ## 20.4.0
 
 ### Minor Changes
