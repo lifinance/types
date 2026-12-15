@@ -279,6 +279,8 @@ export interface RouteOptions extends RouteOptionsBase {
   /** SVM specific option, number of account locks (0-10) to keep free under
    * Solana's 64-account limit, for accounts the caller adds when wrapping the
    * returned transaction (e.g. a smart wallet executing it via CPI).
+   * Served on V1 transactions only: requires svmMaxSupportedTransactionVersion
+   * set to 1, and a request that can only be built as v0 is rejected.
    * Routes that only fit by dropping LI.FI fee collection or tracking are
    * excluded. Send the same value on routes and stepTransaction.
    * @default 0 */
@@ -621,6 +623,8 @@ export interface QuoteRequest extends ToolConfiguration, TimingStrings {
   /** SVM specific option, number of account locks (0-10) to keep free under
    * Solana's 64-account limit, for accounts the caller adds when wrapping the
    * returned transaction (e.g. a smart wallet executing it via CPI).
+   * Served on V1 transactions only: requires svmMaxSupportedTransactionVersion
+   * set to 1, and a request that can only be built as v0 is rejected.
    * Routes that only fit by dropping LI.FI fee collection or tracking are
    * excluded. Send the same value on routes and stepTransaction.
    * @default 0 */
