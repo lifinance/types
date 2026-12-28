@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.6.0
+
+### Minor Changes
+
+- [#621](https://github.com/lifinance/types/pull/621) [`c987fbc`](https://github.com/lifinance/types/commit/c987fbc50f5f3885363a41ccc23281a86fbe2c41) Thanks [@thesems](https://github.com/thesems)! - Add optional `svmReserveAccounts` to quote and route options, keeping Solana account locks free for a caller's transaction wrapper.
+
 ## 20.5.0
 
 ### Minor Changes
