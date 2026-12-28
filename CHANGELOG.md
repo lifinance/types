@@ -1,5 +1,12 @@
 # Changelog
 
+## 21.0.0
+
+### Major Changes
+
+- [#637](https://github.com/lifinance/types/pull/637) [`8f153f5`](https://github.com/lifinance/types/commit/8f153f5d8d4f24c8fc0fa1cefddc99ad3e9d8b55) Thanks [@thesems](https://github.com/thesems)! - Remove the deprecated chain Abstract (`ABS`, 2741) from `ChainKey` and `ChainId`. The chain shut down on 2026-12-15.
+  No coin key goes with it: every coin Abstract had (`ETH`, `USDT`, `USDCe`, `WETH`) is on other chains too.
+
 ## 20.6.0
 
 ### Minor Changes
